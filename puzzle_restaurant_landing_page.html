@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puzzle - Restauration Rapide</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        puzzle: {
+                            yellow: '#FFCC00', // Bright energetic yellow
+                            dark: '#0a0a0a',   // Deep black
+                            gray: '#1a1a1a',   // Dark gray for card backgrounds
+                            light: '#f4f4f4'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom styles for specific elements not easily handled by Tailwind utilities */
+        .hero-pattern {
+            background-color: #0a0a0a;
+            background-image: radial-gradient(circle at center, #1f1f1f 0%, #0a0a0a 100%);
+        }
+        
+        .clip-diagonal {
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        }
+    </style>
+</head>
+<body class="bg-puzzle-dark text-white font-sans antialiased selection:bg-puzzle-yellow selection:text-puzzle-dark">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-puzzle-dark/95 backdrop-blur-sm border-b border-white/10 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="text-3xl font-black text-puzzle-yellow tracking-tighter uppercase">
+                        <i class="fa-solid fa-puzzle-piece mr-2"></i>Puzzle
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#accueil" class="text-white hover:text-puzzle-yellow font-semibold transition">Accueil</a>
+                    <a href="#a-propos" class="text-white hover:text-puzzle-yellow font-semibold transition">À propos</a>
+                    <a href="#menu" class="text-white hover:text-puzzle-yellow font-semibold transition">Menu</a>
+                    <a href="#avis" class="text-white hover:text-puzzle-yellow font-semibold transition">Avis</a>
+                    <a href="#contact" class="text-white hover:text-puzzle-yellow font-semibold transition">Contact</a>
+                    <a href="#commande" class="bg-puzzle-yellow text-puzzle-dark px-6 py-2 rounded-full font-bold hover:bg-yellow-400 transform hover:scale-105 transition-all shadow-[0_0_15px_rgba(255,204,0,0.4)]">
+                        Commander
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-puzzle-yellow focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-puzzle-gray absolute w-full border-b border-white/10">
+            <div class="px-2 pt-2 pb-6 space-y-1 sm:px-3 flex flex-col items-center">
+                <a href="#accueil" class="mobile-link block px-3 py-2 text-white font-semibold hover:text-puzzle-yellow">Accueil</a>
+                <a href="#a-propos" class="mobile-link block px-3 py-2 text-white font-semibold hover:text-puzzle-yellow">À propos</a>
+                <a href="#menu" class="mobile-link block px-3 py-2 text-white font-semibold hover:text-puzzle-yellow">Menu</a>
+                <a href="#avis" class="mobile-link block px-3 py-2 text-white font-semibold hover:text-puzzle-yellow">Avis</a>
+                <a href="#contact" class="mobile-link block px-3 py-2 text-white font-semibold hover:text-puzzle-yellow">Contact</a>
+                <a href="#commande" class="mt-4 inline-block bg-puzzle-yellow text-puzzle-dark px-8 py-3 rounded-full font-bold">Commander</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero-pattern min-h-screen flex items-center justify-center pt-20 pb-12 px-4 relative overflow-hidden clip-diagonal">
+        <!-- Decorative background elements -->
+        <div class="absolute top-1/4 left-10 w-32 h-32 bg-puzzle-yellow rounded-full mix-blend-overlay filter blur-3xl opacity-20"></div>
+        <div class="absolute bottom-1/4 right-10 w-48 h-48 bg-puzzle-yellow rounded-full mix-blend-overlay filter blur-3xl opacity-20"></div>
+        
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight uppercase tracking-tight">
+                Découvrez le Goût <br>
+                <span class="text-puzzle-yellow">Authentique</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto font-light">
+                <span class="text-white font-semibold border-b-2 border-puzzle-yellow">Ouvert 24h/24</span> à Avenue Khaled Ibn El Walid
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#menu" class="w-full sm:w-auto bg-puzzle-yellow text-puzzle-dark text-lg px-10 py-4 rounded-full font-bold hover:bg-yellow-400 hover:-translate-y-1 transition-all duration-300 shadow-[0_0_20px_rgba(255,204,0,0.5)] flex items-center justify-center">
+                    <i class="fa-solid fa-utensils mr-3"></i> Commander
+                </a>
+                <a href="https://glovoapp.com" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-transparent border-2 border-white text-white text-lg px-10 py-4 rounded-full font-bold hover:bg-white hover:text-puzzle-dark transition-all duration-300 flex items-center justify-center">
+                    Livraison Glovo
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 bg-puzzle-gray px-4 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black mb-4 uppercase">Notre <span class="text-puzzle-yellow">Menu</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Découvrez nos spécialités préparées avec passion et des ingrédients frais.</p>
+            </div>
+            
+            <!-- CHAPATI CATEGORY -->
+            <div class="mb-16">
+                <h3 class="text-3xl font-black text-white mb-8 flex items-center border-l-4 border-puzzle-yellow pl-4">
+                    CHAPATI
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Chapati Items -->
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-40 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&h=300&fit=crop" alt="Chapati Omlette" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="text-lg font-bold text-white mb-2">Omlette</h4>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-puzzle-yellow font-black text-xl">2.200 <span class="text-sm">DT</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-40 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&h=300&fit=crop" alt="Chapati Fromage" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="text-lg font-bold text-white mb-2">Fromage</h4>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-puzzle-yellow font-black text-xl">2.700 <span class="text-sm">DT</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-40 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&h=300&fit=crop" alt="Chapati Salami" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="text-lg font-bold text-white mb-2">Salami</h4>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-puzzle-yellow font-black text-xl">3.000 <span class="text-sm">DT</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-40 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&h=300&fit=crop" alt="Chapati Thon" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="text-lg font-bold text-white mb-2">Thon</h4>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-puzzle-yellow font-black text-xl">4000 <span class="text-sm">DT</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-40 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&h=300&fit=crop" alt="Chapati Jambon" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="text-lg font-bold text-white mb-2">Jambon</h4>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-puzzle-yellow font-black text-xl">4.000 <span class="text-sm">DT</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-40 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&h=300&fit=crop" alt="Chapati Salami de boeuf" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="text-lg font-bold text-white mb-2">Salami de boeuf</h4>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-puzzle-yellow font-black text-xl">4.500 <span class="text-sm">DT</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-40 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&h=300&fit=crop" alt="Chapati Spécial 1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="text-lg font-bold text-white mb-2">Spécial 1</h4>
+                            <p class="text-xs text-gray-400">Omelette - Thon - Salami - Fromage</p>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-puzzle-yellow font-black text-xl">6.000 <span class="text-sm">DT</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-40 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&h=300&fit=crop" alt="Chapati Spécial 2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="text-lg font-bold text-white mb-2">Spécial 2</h4>
+                            <p class="text-xs text-gray-400">Omelette - Thon - Jambon - Fromage</p>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-puzzle-yellow font-black text-xl">7.000 <span class="text-sm">DT</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border-puzzle-yellow/30 hover:border-puzzle-yellow transition-all duration-300 group relative">
+                        <div class="absolute top-2 right-2 bg-puzzle-yellow text-black text-xs font-bold px-2 py-1 rounded z-10">STAR</div>
+                        <div class="h-40 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&h=300&fit=crop" alt="Chapati Spécial Puzzle" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="text-lg font-bold text-puzzle-yellow mb-2">Spécial Puzzle</h4>
+                            <p class="text-xs text-gray-400">Omelette - Thon - Salami - De Boeuf - Fromage</p>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-white font-black text-xl">8.000 <span class="text-sm text-puzzle-yellow">DT</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MALFOUF CATEGORY -->
+            <div class="mb-16">
+                <h3 class="text-3xl font-black text-white mb-8 flex items-center border-l-4 border-puzzle-yellow pl-4">
+                    MALFOUF
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Malfouf Items -->
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-40 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400&h=300&fit=crop" alt="Malfouf Omlette" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="text-lg font-bold text-white mb-2">Omlette</h4>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-puzzle-yellow font-black text-xl">3.000 <span class="text-sm">DT</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-40 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400&h=300&fit=crop" alt="Malfouf Fromage" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="text-lg font-bold text-white mb-2">Fromage</h4>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-puzzle-yellow font-black text-xl">4.000 <span class="text-sm">DT</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-40 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400&h=300&fit=crop" alt="Malfouf Salami" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="text-lg font-bold text-white mb-2">Salami</h4>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-puzzle-yellow font-black text-xl">4.000 <span class="text-sm">DT</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-40 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400&h=300&fit=crop" alt="Malfouf Thon" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="text-lg font-bold text-white mb-2">Thon</h4>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-puzzle-yellow font-black text-xl">5.000 <span class="text-sm">DT</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-40 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400&h=300&fit=crop" alt="Malfouf Jambon" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="text-lg font-bold text-white mb-2">Jambon</h4>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-puzzle-yellow font-black text-xl">5.000 <span class="text-sm">DT</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-40 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400&h=300&fit=crop" alt="Malfouf Salami de boeuf" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="text-lg font-bold text-white mb-2">Salami de boeuf</h4>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-puzzle-yellow font-black text-xl">5.000 <span class="text-sm">DT</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-40 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400&h=300&fit=crop" alt="Malfouf Spécial 1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="text-lg font-bold text-white mb-2">Spécial 1</h4>
+                            <p class="text-xs text-gray-400">Omelette - Thon - Salami - Fromage</p>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-puzzle-yellow font-black text-xl">6.000 <span class="text-sm">DT</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-40 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400&h=300&fit=crop" alt="Malfouf Spécial 2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="text-lg font-bold text-white mb-2">Spécial 2</h4>
+                            <p class="text-xs text-gray-400">Omelette - Thon - Jambon - Fromage</p>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-puzzle-yellow font-black text-xl">7.000 <span class="text-sm">DT</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-40 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400&h=300&fit=crop" alt="Malfouf Escalope" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="text-lg font-bold text-white mb-2">Escalope</h4>
+                            <p class="text-xs text-gray-400">Avec Frite</p>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-puzzle-yellow font-black text-xl">7.000 <span class="text-sm">DT</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border-puzzle-yellow/30 hover:border-puzzle-yellow transition-all duration-300 group relative">
+                        <div class="absolute top-2 right-2 bg-puzzle-yellow text-black text-xs font-bold px-2 py-1 rounded z-10">STAR</div>
+                        <div class="h-40 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400&h=300&fit=crop" alt="Malfouf Spécial Puzzle" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="text-lg font-bold text-puzzle-yellow mb-2">Spécial Puzzle</h4>
+                            <p class="text-xs text-gray-400">Omelette - Thon - Salami - De Boeuf - Fromage</p>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-white font-black text-xl">8.000 <span class="text-sm text-puzzle-yellow">DT</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TACOS CATEGORY -->
+            <div class="mb-16">
+                <h3 class="text-3xl font-black text-white mb-8 flex items-center border-l-4 border-puzzle-yellow pl-4">
+                    TACOS
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+                    <!-- Tacos Items -->
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-40 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=300&fit=crop" alt="Tacos Escalope Grillé" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="text-lg font-bold text-white mb-2">Escalope Grillé</h4>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-puzzle-yellow font-black text-xl">9.000 <span class="text-sm">DT</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-40 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=300&fit=crop" alt="Tacos Escalope Panné" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="text-lg font-bold text-white mb-2">Escalope Panné</h4>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-puzzle-yellow font-black text-xl">10.000 <span class="text-sm">DT</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-40 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=300&fit=crop" alt="Tacos Cordon Bleu" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="text-lg font-bold text-white mb-2">Cordon Bleu</h4>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-puzzle-yellow font-black text-xl">10.000 <span class="text-sm">DT</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-40 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=300&fit=crop" alt="Tacos Nuggets" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="text-lg font-bold text-white mb-2">Nuggets</h4>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-puzzle-yellow font-black text-xl">7500 <span class="text-sm">DT</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-40 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=300&fit=crop" alt="Tacos Viande Hachée" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="text-lg font-bold text-white mb-2">Viande Hachée</h4>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-puzzle-yellow font-black text-xl">8000 <span class="text-sm">DT</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUPPLÉMENTS CATEGORY -->
+            <div class="mb-16">
+                <h3 class="text-3xl font-black text-white mb-8 flex items-center border-l-4 border-puzzle-yellow pl-4">
+                    SUPPLÉMENTS
+                </h3>
+                <div class="bg-puzzle-dark rounded-2xl p-6 md:p-8 shadow-lg border border-white/5">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-4 gap-x-12">
+                        <!-- Items textuels -->
+                        <div class="flex justify-between items-center border-b border-white/10 pb-2 border-dashed">
+                            <span class="text-white font-semibold text-lg hover:text-puzzle-yellow transition-colors">Omlette</span>
+                            <span class="text-puzzle-yellow font-black text-lg">700 <span class="text-sm font-bold text-gray-400">DT</span></span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/10 pb-2 border-dashed">
+                            <span class="text-white font-semibold text-lg hover:text-puzzle-yellow transition-colors">Fromage</span>
+                            <span class="text-puzzle-yellow font-black text-lg">500 <span class="text-sm font-bold text-gray-400">DT</span></span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/10 pb-2 border-dashed">
+                            <span class="text-white font-semibold text-lg hover:text-puzzle-yellow transition-colors">Salami</span>
+                            <span class="text-puzzle-yellow font-black text-lg">500 <span class="text-sm font-bold text-gray-400">DT</span></span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/10 pb-2 border-dashed">
+                            <span class="text-white font-semibold text-lg hover:text-puzzle-yellow transition-colors">Thon</span>
+                            <span class="text-puzzle-yellow font-black text-lg">1000 <span class="text-sm font-bold text-gray-400">DT</span></span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/10 pb-2 border-dashed">
+                            <span class="text-white font-semibold text-lg hover:text-puzzle-yellow transition-colors">Jambon</span>
+                            <span class="text-puzzle-yellow font-black text-lg">1000 <span class="text-sm font-bold text-gray-400">DT</span></span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/10 pb-2 border-dashed">
+                            <span class="text-white font-semibold text-lg hover:text-puzzle-yellow transition-colors">Salami de Boeuf</span>
+                            <span class="text-puzzle-yellow font-black text-lg">1200 <span class="text-sm font-bold text-gray-400">DT</span></span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/10 pb-2 border-dashed">
+                            <span class="text-white font-semibold text-lg hover:text-puzzle-yellow transition-colors">Frite</span>
+                            <span class="text-puzzle-yellow font-black text-lg">700 <span class="text-sm font-bold text-gray-400">DT</span></span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/10 pb-2 border-dashed">
+                            <span class="text-white font-semibold text-lg hover:text-puzzle-yellow transition-colors">Pochette Frite</span>
+                            <span class="text-puzzle-yellow font-black text-lg">1500 <span class="text-sm font-bold text-gray-400">DT</span></span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/10 pb-2 border-dashed">
+                            <span class="text-white font-semibold text-lg hover:text-puzzle-yellow transition-colors">Pochette Frite Spécial</span>
+                            <span class="text-puzzle-yellow font-black text-lg">2500 <span class="text-sm font-bold text-gray-400">DT</span></span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/10 pb-2 border-dashed">
+                            <span class="text-white font-semibold text-lg hover:text-puzzle-yellow transition-colors">Cheddar</span>
+                            <span class="text-puzzle-yellow font-black text-lg">2000 <span class="text-sm font-bold text-gray-400">DT</span></span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/10 pb-2 border-dashed">
+                            <span class="text-white font-semibold text-lg hover:text-puzzle-yellow transition-colors">Mozzarella</span>
+                            <span class="text-puzzle-yellow font-black text-lg">2500 <span class="text-sm font-bold text-gray-400">DT</span></span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/10 pb-2 border-dashed">
+                            <span class="text-white font-semibold text-lg hover:text-puzzle-yellow transition-colors">Gruyère</span>
+                            <span class="text-puzzle-yellow font-black text-lg">3000 <span class="text-sm font-bold text-gray-400">DT</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOISSONS CATEGORY -->
+            <div class="mb-16">
+                <h3 class="text-3xl font-black text-white mb-8 flex items-center border-l-4 border-puzzle-yellow pl-4">
+                    BOISSONS
+                </h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-6">
+                    <!-- Soda 0.3L -->
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-32 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400&h=300&fit=crop" alt="Soda 0.3L" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-4">
+                            <h4 class="text-sm md:text-base font-bold text-white mb-1">Soda 0.3 L</h4>
+                            <div class="text-puzzle-yellow font-black text-lg">1300 <span class="text-xs">DT</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Soda 0.5L -->
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-32 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1624517452488-04869289c4ca?w=400&h=300&fit=crop" alt="Soda 0.5L" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-4">
+                            <h4 class="text-sm md:text-base font-bold text-white mb-1">Soda 0.5 L</h4>
+                            <div class="text-puzzle-yellow font-black text-lg">1700 <span class="text-xs">DT</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Canette -->
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-32 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1554866585-cd94860890b7?w=400&h=300&fit=crop" alt="Canette" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-4">
+                            <h4 class="text-sm md:text-base font-bold text-white mb-1">Canette</h4>
+                            <div class="text-puzzle-yellow font-black text-lg">2000 <span class="text-xs">DT</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Eau Minérale -->
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-32 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1523362628745-0c13ce5ac372?w=400&h=300&fit=crop" alt="Eau Minérale" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-4">
+                            <h4 class="text-sm md:text-base font-bold text-white mb-1">Eau 0.5 L</h4>
+                            <div class="text-puzzle-yellow font-black text-lg">700 <span class="text-xs">DT</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SAUCES CATEGORY -->
+            <div class="mb-4">
+                <h3 class="text-3xl font-black text-white mb-8 flex items-center border-l-4 border-puzzle-yellow pl-4">
+                    SAUCES
+                </h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 sm:gap-6">
+                    <!-- Mayonnaise -->
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-32 overflow-hidden relative">
+                            <img src="mayo.jpg" alt="Mayonnaise" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-4">
+                            <h4 class="text-sm md:text-base font-bold text-white mb-1">Mayonnaise</h4>
+                            <div class="text-puzzle-yellow font-black text-lg">500 <span class="text-xs">DT</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Ketchup -->
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-32 overflow-hidden relative">
+                            <img src="ketchup.jpg" alt="Ketchup" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-4">
+                            <h4 class="text-sm md:text-base font-bold text-white mb-1">Ketchup</h4>
+                            <div class="text-puzzle-yellow font-black text-lg">500 <span class="text-xs">DT</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Harissa -->
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-32 overflow-hidden relative">
+                            <img src="harisa.jpg" alt="Harissa" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-4">
+                            <h4 class="text-sm md:text-base font-bold text-white mb-1">Harissa</h4>
+                            <div class="text-puzzle-yellow font-black text-lg">500 <span class="text-xs">DT</span></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sauce Fromagère -->
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-32 overflow-hidden relative">
+                            <img src="frm.jpg" alt="Sauce Fromagère" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-4">
+                            <h4 class="text-sm md:text-base font-bold text-white mb-1">Fromagère</h4>
+                            <div class="text-puzzle-yellow font-black text-lg">700 <span class="text-xs">DT</span></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sauce Algérienne -->
+                    <div class="bg-puzzle-dark rounded-2xl overflow-hidden shadow-lg border border-white/5 hover:border-puzzle-yellow/50 transition-all duration-300 group">
+                        <div class="h-32 overflow-hidden relative">
+                            <img src="alg.jpg" alt="Sauce Algérienne" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-4">
+                            <h4 class="text-sm md:text-base font-bold text-white mb-1">Algérienne</h4>
+                            <div class="text-puzzle-yellow font-black text-lg">700 <span class="text-xs">DT</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="avis" class="py-24 bg-puzzle-dark px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black mb-4 uppercase">L'avis de nos <span class="text-puzzle-yellow">Clients</span></h2>
+                <div class="flex items-center justify-center gap-2 text-2xl">
+                    <span class="font-bold text-white">4,9</span>
+                    <div class="text-puzzle-yellow flex gap-1">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <span class="text-gray-500 text-sm ml-2">(17 avis sur Google)</span>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-puzzle-gray p-8 rounded-2xl relative">
+                    <i class="fa-solid fa-quote-left text-4xl text-puzzle-yellow/20 absolute top-6 left-6"></i>
+                    <div class="relative z-10">
+                        <div class="flex text-puzzle-yellow text-sm mb-4">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 mb-6 italic leading-relaxed">
+                            "The New Burger de très bonne qualité, frais et savoureux. Accueil parfait, service rapide et souriant. Une adresse à recommander."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-zinc-700 rounded-full flex items-center justify-center font-bold text-lg text-white">D</div>
+                            <div>
+                                <h4 class="font-bold text-white">Dalel Dridi</h4>
+                                <span class="text-xs text-gray-500">Il y a 5 mois</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-puzzle-gray p-8 rounded-2xl relative">
+                    <i class="fa-solid fa-quote-left text-4xl text-puzzle-yellow/20 absolute top-6 left-6"></i>
+                    <div class="relative z-10">
+                        <div class="flex text-puzzle-yellow text-sm mb-4">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 mb-6 italic leading-relaxed">
+                            "Excellent service , qualité top et prix raisonnable."
+                        </p>
+                        <div class="flex items-center gap-4 mt-auto">
+                            <div class="w-12 h-12 bg-zinc-700 rounded-full flex items-center justify-center font-bold text-lg text-white">M</div>
+                            <div>
+                                <h4 class="font-bold text-white">Mohamed Naffeti</h4>
+                                <span class="text-xs text-gray-500">Il y a 4 mois</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-puzzle-gray p-8 rounded-2xl relative">
+                    <i class="fa-solid fa-quote-left text-4xl text-puzzle-yellow/20 absolute top-6 left-6"></i>
+                    <div class="relative z-10">
+                        <div class="flex text-puzzle-yellow text-sm mb-4">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 mb-6 italic leading-relaxed">
+                            "They have one of the best tacos I ever eat."
+                        </p>
+                        <div class="flex items-center gap-4 mt-auto">
+                            <div class="w-12 h-12 bg-zinc-700 rounded-full flex items-center justify-center font-bold text-lg text-white">M</div>
+                            <div>
+                                <h4 class="font-bold text-white">Mohamed Toujani</h4>
+                                <span class="text-xs text-gray-500">Il y a 4 mois</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-black border-t border-white/10 pt-16 pb-8 px-4">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+            <!-- Brand -->
+            <div>
+                <a href="#" class="text-3xl font-black text-puzzle-yellow tracking-tighter uppercase mb-6 inline-block">
+                    <i class="fa-solid fa-puzzle-piece mr-2"></i>Puzzle
+                </a>
+                <p class="text-gray-400 mb-6">
+                    La restauration rapide repensée. Des produits de qualité, un service impeccable, ouvert à toute heure.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-puzzle-gray flex items-center justify-center text-white hover:bg-puzzle-yellow hover:text-puzzle-dark transition-colors">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-puzzle-gray flex items-center justify-center text-white hover:bg-puzzle-yellow hover:text-puzzle-dark transition-colors">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Contact Info -->
+            <div>
+                <h4 class="text-xl font-bold text-white mb-6 uppercase">Contact</h4>
+                <ul class="space-y-4">
+                    <li class="flex items-start text-gray-400">
+                        <i class="fa-solid fa-location-dot mt-1 mr-3 text-puzzle-yellow"></i>
+                        <span>Avenue Khaled Ibn El Walid<br>Tunis, Tunisie</span>
+                    </li>
+                    <li class="flex items-center text-gray-400">
+                        <i class="fa-solid fa-phone mr-3 text-puzzle-yellow"></i>
+                        <span>21 776 202</span>
+                    </li>
+                    <li class="flex items-center text-gray-400">
+                        <i class="fa-solid fa-clock mr-3 text-puzzle-yellow"></i>
+                        <span>Ouvert 24h/24, 7j/7</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Links -->
+            <div>
+                <h4 class="text-xl font-bold text-white mb-6 uppercase">Liens Rapides</h4>
+                <ul class="space-y-2">
+                    <li><a href="#accueil" class="text-gray-400 hover:text-puzzle-yellow transition-colors">Accueil</a></li>
+                    <li><a href="#a-propos" class="text-gray-400 hover:text-puzzle-yellow transition-colors">À propos de nous</a></li>
+                    <li><a href="#menu" class="text-gray-400 hover:text-puzzle-yellow transition-colors">Notre Menu</a></li>
+                    <li><a href="#avis" class="text-gray-400 hover:text-puzzle-yellow transition-colors">Avis Clients</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="border-t border-white/10 pt-8 text-center text-gray-600 text-sm">
+            <p>&copy; <span id="year"></span> Puzzle Restauration Rapide. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile menu toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const icon = btn.querySelector('i');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        }
+
+        btn.addEventListener('click', toggleMenu);
+
+        // Close mobile menu on link click
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!menu.classList.contains('hidden')) {
+                    toggleMenu();
+                }
+            });
+        });
+
+        // Navbar background opacity on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
